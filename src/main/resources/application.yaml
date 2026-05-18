@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: rag
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://localhost:5432/rag}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini
+      embedding:
+        options:
+          model: text-embedding-3-small
+    ollama:
+      chat:
+        enabled: false
+      embedding:
+        enabled: false
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1536
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
